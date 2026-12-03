@@ -2,15 +2,21 @@ package mx.pitalla.controldeasistencia;
 
 import javax.swing.JOptionPane;
 import static javax.swing.JOptionPane.YES_NO_OPTION;
+import mx.pitalla.controldeasistencia.controllers.CarreraController;
+
 
 public class MainJF extends javax.swing.JFrame {
     
-    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(MainJF.class.getName());
+    private static final java.util.logging.Logger logger = 
+            java.util.logging.Logger.getLogger(MainJF.class.getName());
 
     public MainJF() {
         LoginJD ventanalogin = new LoginJD(this, true);
         ventanalogin.setVisible(true);
         initComponents();
+        
+        CarreraController carrerasController = new CarreraController();
+        carrerasController.llenarTabla(tblClases);
     }
     @SuppressWarnings("unchecked")
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
@@ -31,7 +37,7 @@ public class MainJF extends javax.swing.JFrame {
         jButton3 = new javax.swing.JButton();
         jLabel4 = new javax.swing.JLabel();
         jScrollPane1 = new javax.swing.JScrollPane();
-        jTable1 = new javax.swing.JTable();
+        tblClases = new javax.swing.JTable();
         jLabel6 = new javax.swing.JLabel();
         jMenuBar2 = new javax.swing.JMenuBar();
         jMenu5 = new javax.swing.JMenu();
@@ -149,7 +155,7 @@ public class MainJF extends javax.swing.JFrame {
         jLabel4.setFont(new java.awt.Font("Arial", 1, 14)); // NOI18N
         jLabel4.setText("Menú Principal");
 
-        jTable1.setModel(new javax.swing.table.DefaultTableModel(
+        tblClases.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
                 {null, null, null, null, null, null, null},
                 {null, null, null, null, null, null, null},
@@ -168,7 +174,7 @@ public class MainJF extends javax.swing.JFrame {
                 return types [columnIndex];
             }
         });
-        jScrollPane1.setViewportView(jTable1);
+        jScrollPane1.setViewportView(tblClases);
 
         jLabel6.setBackground(new java.awt.Color(0, 51, 255));
         jLabel6.setFont(new java.awt.Font("Arial", 1, 14)); // NOI18N
@@ -340,6 +346,6 @@ public class MainJF extends javax.swing.JFrame {
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JPopupMenu.Separator jSeparator1;
     private javax.swing.JPopupMenu.Separator jSeparator3;
-    private javax.swing.JTable jTable1;
+    private javax.swing.JTable tblClases;
     // End of variables declaration//GEN-END:variables
 }
