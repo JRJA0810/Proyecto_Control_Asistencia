@@ -5,6 +5,7 @@ import java.sql.SQLException;
 import java.util.List;
 import mx.pitallacontroldeasistencia.entities.Carrera;
 import org.apache.commons.dbutils.QueryRunner;
+import org.apache.commons.dbutils.handlers.BeanHandler;
 import org.apache.commons.dbutils.handlers.BeanListHandler;
 
 public class CarreraModel {
@@ -16,20 +17,54 @@ public class CarreraModel {
         try (Connection con = ConexionDB.getConnection()){
             return runner.query(con, sql, new BeanListHandler<>(Carrera.class));
         }catch(SQLException e){
-            System.err.println("Error al liastar carreras:" + e.getMessage());
+            System.err.println("Error al listar carreras:" + e.getMessage());
             return null;
         }
     }
     
-    public void insertar(){}
+    public boolean insertar(Carrera carrera){
+        String sql ="INSERT INTO carreras (nombre, campus, telefono) values(?,?,?)";
+            try( Connection con = ConexionDB.getConnection() ){
+              int filas = runner.update(con,sql,carrera.getNombre(),
+                      carrera.getCampus(),carrera.getTelefono());
+            return filas >0;
+        }catch(SQLException e){
+            System.err.println("Error al listar carreras: "+e.getMessage());
+            return false;
+        } 
+    }
     
-    public void obtenerPorId(){}
+    public Carrera obtenerPorId(int id){
+        String sql= "SELECT * FROM carreras where id=?";
+        try (Connection con = ConexionDB.getConnection()){
+            return runner.query(con,sql, new BeanHandler<>(Carrera.class),id);
+        }catch(SQLException e){
+            System.err.println("Error al listar carreras: "+e.getMessage());
+            return null;
+        }
+    }
     
-    public void actualizar(){}
+    public boolean actualizar(Carrera carrera){
+        String sql ="UPDATE carreras set nombre = ?, campus = ?, telefono = ? where id = ?";
+        try( Connection con = ConexionDB.getConnection() ){
+          int filas = runner.update(con,sql,carrera.getNombre(),
+                  carrera.getCampus(),carrera.getTelefono(),carrera.getId());
+        return filas >0;
+        }catch(SQLException e){
+        System.err.println("Error al listar carreras: "+e.getMessage());
+        return false;
+        }
+    }
     
-    public void eliminar(){}
-    
-    public void buscar(){}
-    
-    
+    public boolean eliminar(int id){
+        String sql = "DELETE FROM carreras where id = ?";
+        try (Connection con = ConexionDB.getConnection()){
+            int filas = runner.update(con, sql, id);
+            return filas > 0;
+        }catch(SQLException e){
+            System.err.println("Error al listar carreras:" + e.getMessage());
+            return false;
+        }
+    }
+
 }

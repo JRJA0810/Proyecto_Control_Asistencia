@@ -10,6 +10,9 @@ public class Clase {
     private double costo;
     private String cicloEscolar;
     private String modalidad;
+    
+    public Clase() {
+    }
 
     public Clase(int id, Materia materia, Maestro maestro, String horario, String numeroAula, 
             String diasSemana, double costo, String cicloEscolar, String modalidad) {

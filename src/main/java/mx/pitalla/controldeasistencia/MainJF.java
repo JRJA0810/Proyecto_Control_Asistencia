@@ -2,7 +2,6 @@ package mx.pitalla.controldeasistencia;
 
 import javax.swing.JOptionPane;
 import static javax.swing.JOptionPane.YES_NO_OPTION;
-import mx.pitalla.controldeasistencia.controllers.CarreraController;
 
 
 public class MainJF extends javax.swing.JFrame {
@@ -14,14 +13,65 @@ public class MainJF extends javax.swing.JFrame {
         LoginJD ventanalogin = new LoginJD(this, true);
         ventanalogin.setVisible(true);
         initComponents();
+
+        jMenuCarrera.setText("Carreras");
+        jMenuClases.setText("Clases");
+        jMenuMaterias.setText("Materias");
+        jMenuMaestros.setText("Maestros");
+        jMenuAlumnos.setText("Alumnos");
+
+        jMenuAdministrarCarreras.addActionListener(evt -> {
+            CarrerasJD ventana = new CarrerasJD(this, true);
+            ventana.setLocationRelativeTo(this);
+            ventana.setVisible(true);
+        });
         
-        CarreraController carrerasController = new CarreraController();
-        carrerasController.llenarTabla(tblClases);
+        jMenuAdministrarClases.addActionListener(evt -> {
+            ClasesJD ventana = new ClasesJD(this, true);
+            ventana.setLocationRelativeTo(this);
+            ventana.setVisible(true);
+        });
+        
+        jMenuAdministrarMaterias.addActionListener(evt -> {
+            MateriasJD ventana = new MateriasJD(this, true);
+            ventana.setLocationRelativeTo(this);
+            ventana.setVisible(true);
+        });
+        
+        jMenuAdministrarMaestros.addActionListener(evt -> {
+            MaestrosJD ventana = new MaestrosJD(this, true);
+            ventana.setLocationRelativeTo(this);
+            ventana.setVisible(true);
+        });
+        
+        jMenuAdministrarAlumnos.addActionListener(evt -> {
+            AlumnosJD ventana = new AlumnosJD(this, true);
+            ventana.setLocationRelativeTo(this);
+            ventana.setVisible(true);
+        });
+
+        jMenuCarrera.add(jMenuAdministrarCarreras);
+        jMenuBar.add(jMenuCarrera);
+        
+        jMenuClases.add(jMenuAdministrarClases);
+        jMenuBar.add(jMenuClases);
+        
+        jMenuMaterias.add(jMenuAdministrarMaterias);
+        jMenuBar.add(jMenuMaterias);
+        
+        jMenuMaestros.add(jMenuAdministrarMaestros);
+        jMenuBar.add(jMenuMaestros);
+        
+        jMenuAlumnos.add(jMenuAdministrarAlumnos);
+        jMenuBar.add(jMenuAlumnos);
     }
     @SuppressWarnings("unchecked")
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
+        jMenuBar1 = new javax.swing.JMenuBar();
+        jMenu1 = new javax.swing.JMenu();
+        jMenu2 = new javax.swing.JMenu();
         jPanel1 = new javax.swing.JPanel();
         jPanel2 = new javax.swing.JPanel();
         jPanel3 = new javax.swing.JPanel();
@@ -39,17 +89,28 @@ public class MainJF extends javax.swing.JFrame {
         jScrollPane1 = new javax.swing.JScrollPane();
         tblClases = new javax.swing.JTable();
         jLabel6 = new javax.swing.JLabel();
-        jMenuBar2 = new javax.swing.JMenuBar();
+        jMenuBar = new javax.swing.JMenuBar();
         jMenu5 = new javax.swing.JMenu();
         MenuCerrarSesion = new javax.swing.JMenuItem();
         jSeparator1 = new javax.swing.JPopupMenu.Separator();
         MenuSalir = new javax.swing.JMenuItem();
         jSeparator3 = new javax.swing.JPopupMenu.Separator();
-        jMenu6 = new javax.swing.JMenu();
-        jMenu7 = new javax.swing.JMenu();
-        jMenu8 = new javax.swing.JMenu();
-        jMenu10 = new javax.swing.JMenu();
-        jMenu1 = new javax.swing.JMenu();
+        jMenuAlumnos = new javax.swing.JMenu();
+        jMenuAdministrarAlumnos = new javax.swing.JMenuItem();
+        jMenuMaestros = new javax.swing.JMenu();
+        jMenuAdministrarMaestros = new javax.swing.JMenuItem();
+        jMenuMaterias = new javax.swing.JMenu();
+        jMenuAdministrarMaterias = new javax.swing.JMenuItem();
+        jMenuClases = new javax.swing.JMenu();
+        jMenuAdministrarClases = new javax.swing.JMenuItem();
+        jMenuCarrera = new javax.swing.JMenu();
+        jMenuAdministrarCarreras = new javax.swing.JMenuItem();
+
+        jMenu1.setText("File");
+        jMenuBar1.add(jMenu1);
+
+        jMenu2.setText("Edit");
+        jMenuBar1.add(jMenu2);
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
@@ -256,24 +317,52 @@ public class MainJF extends javax.swing.JFrame {
         jMenu5.add(MenuSalir);
         jMenu5.add(jSeparator3);
 
-        jMenuBar2.add(jMenu5);
+        jMenuBar.add(jMenu5);
 
-        jMenu6.setText("Alumnos");
-        jMenuBar2.add(jMenu6);
+        jMenuAlumnos.setText("Alumnos");
+        jMenuAlumnos.addActionListener(this::jMenuAlumnosActionPerformed);
 
-        jMenu7.setText("Maestros");
-        jMenuBar2.add(jMenu7);
+        jMenuAdministrarAlumnos.setText("Administar alumnos");
+        jMenuAlumnos.add(jMenuAdministrarAlumnos);
 
-        jMenu8.setText("Materias");
-        jMenuBar2.add(jMenu8);
+        jMenuBar.add(jMenuAlumnos);
 
-        jMenu10.setText("Clases");
-        jMenuBar2.add(jMenu10);
+        jMenuMaestros.setText("Maestros");
+        jMenuMaestros.addActionListener(this::jMenuMaestrosActionPerformed);
 
-        jMenu1.setText("Carreras");
-        jMenuBar2.add(jMenu1);
+        jMenuAdministrarMaestros.setText("Administrar maestros");
+        jMenuMaestros.add(jMenuAdministrarMaestros);
 
-        setJMenuBar(jMenuBar2);
+        jMenuBar.add(jMenuMaestros);
+
+        jMenuMaterias.setText("Materias");
+        jMenuMaterias.addActionListener(this::jMenuMateriasActionPerformed);
+
+        jMenuAdministrarMaterias.setText("Administar materias");
+        jMenuAdministrarMaterias.addActionListener(this::jMenuAdministrarMateriasActionPerformed);
+        jMenuMaterias.add(jMenuAdministrarMaterias);
+
+        jMenuBar.add(jMenuMaterias);
+
+        jMenuClases.setText("Clases");
+        jMenuClases.addActionListener(this::jMenuClasesActionPerformed);
+
+        jMenuAdministrarClases.setText("Administrar clases");
+        jMenuAdministrarClases.addActionListener(this::jMenuAdministrarClasesActionPerformed);
+        jMenuClases.add(jMenuAdministrarClases);
+
+        jMenuBar.add(jMenuClases);
+
+        jMenuCarrera.setText("Carreras");
+        jMenuCarrera.addActionListener(this::jMenuCarreraActionPerformed);
+
+        jMenuAdministrarCarreras.setText("Administrar carreras");
+        jMenuAdministrarCarreras.addActionListener(this::jMenuAdministrarCarrerasActionPerformed);
+        jMenuCarrera.add(jMenuAdministrarCarreras);
+
+        jMenuBar.add(jMenuCarrera);
+
+        setJMenuBar(jMenuBar);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
@@ -314,6 +403,55 @@ public class MainJF extends javax.swing.JFrame {
             this.setVisible(true);
         }
     }//GEN-LAST:event_MenuCerrarSesionActionPerformed
+
+    private void jMenuCarreraActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenuCarreraActionPerformed
+        CarrerasJD ventana = new CarrerasJD(this, true);
+        ventana.setLocationRelativeTo(this);
+        ventana.setVisible(true);
+    }//GEN-LAST:event_jMenuCarreraActionPerformed
+
+    private void jMenuAdministrarCarrerasActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenuAdministrarCarrerasActionPerformed
+
+    }//GEN-LAST:event_jMenuAdministrarCarrerasActionPerformed
+
+    private void jMenuAdministrarClasesActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenuAdministrarClasesActionPerformed
+      
+    }//GEN-LAST:event_jMenuAdministrarClasesActionPerformed
+
+    private void jMenuClasesActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenuClasesActionPerformed
+        ClasesJD ventana = new ClasesJD(this, true);
+        ventana.setLocationRelativeTo(this);
+        ventana.setVisible(true);
+    }//GEN-LAST:event_jMenuClasesActionPerformed
+
+    private void jMenuAdministrarMateriasActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenuAdministrarMateriasActionPerformed
+
+    }//GEN-LAST:event_jMenuAdministrarMateriasActionPerformed
+
+    private void jMenuMateriasActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenuMateriasActionPerformed
+        MateriasJD ventana = new MateriasJD(this, true);
+        ventana.setLocationRelativeTo(this);
+        ventana.setVisible(true);
+    }//GEN-LAST:event_jMenuMateriasActionPerformed
+
+    private void jMenuMaestrosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenuMaestrosActionPerformed
+        MaestrosJD ventana = new MaestrosJD(this, true);
+        ventana.setLocationRelativeTo(this);
+        ventana.setVisible(true);
+    }//GEN-LAST:event_jMenuMaestrosActionPerformed
+
+    private void jMenuAlumnosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenuAlumnosActionPerformed
+        AlumnosJD ventana = new AlumnosJD(this, true);
+        ventana.setLocationRelativeTo(this);
+        ventana.setVisible(true);
+    }//GEN-LAST:event_jMenuAlumnosActionPerformed
+    private String idUsuario;
+
+        public MainJF(String idUsuario) {
+        this();
+        this.idUsuario = idUsuario;
+        }
+    
     public static void main(String args[]) {
         java.awt.EventQueue.invokeLater(() -> new MainJF().setVisible(true));
     }
@@ -333,12 +471,20 @@ public class MainJF extends javax.swing.JFrame {
     private javax.swing.JLabel jLabel6;
     private javax.swing.JLabel jLabel7;
     private javax.swing.JMenu jMenu1;
-    private javax.swing.JMenu jMenu10;
+    private javax.swing.JMenu jMenu2;
     private javax.swing.JMenu jMenu5;
-    private javax.swing.JMenu jMenu6;
-    private javax.swing.JMenu jMenu7;
-    private javax.swing.JMenu jMenu8;
-    private javax.swing.JMenuBar jMenuBar2;
+    private javax.swing.JMenuItem jMenuAdministrarAlumnos;
+    private javax.swing.JMenuItem jMenuAdministrarCarreras;
+    private javax.swing.JMenuItem jMenuAdministrarClases;
+    private javax.swing.JMenuItem jMenuAdministrarMaestros;
+    private javax.swing.JMenuItem jMenuAdministrarMaterias;
+    private javax.swing.JMenu jMenuAlumnos;
+    private javax.swing.JMenuBar jMenuBar;
+    private javax.swing.JMenuBar jMenuBar1;
+    private javax.swing.JMenu jMenuCarrera;
+    private javax.swing.JMenu jMenuClases;
+    private javax.swing.JMenu jMenuMaestros;
+    private javax.swing.JMenu jMenuMaterias;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JPanel jPanel2;
     private javax.swing.JPanel jPanel3;

@@ -36,4 +36,24 @@ public class CarreraController{
         tabla.setModel(datosTabla);
     
     }    
+    
+    public boolean insertar(Carrera carrera){
+        return carreraModel.insertar(carrera);
+    }
+   
+    public boolean eliminar(int id){
+        return carreraModel.eliminar(id);
+    }
+    
+    public Carrera obtenerPorId(int id){
+        return carreraModel.obtenerPorId(id);
+    }
+   
+    public boolean actualizar(Carrera carrera){
+        return carreraModel.actualizar(carrera);
+    }
+    
+    public List<Carrera>  listar(){  
+       return  carreraModel.listar();
+    }
 }

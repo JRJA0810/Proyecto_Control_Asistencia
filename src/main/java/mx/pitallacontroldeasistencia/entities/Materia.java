@@ -8,6 +8,9 @@ public class Materia {
     private int creditos;
     private int horas_semana;
     private int semestre;
+    
+    public Materia(){
+    }
 
     public Materia(int id, String nombre, Carrera carrera, String claveMateria, int creditos, 
             int horas_semana, int semestre) {

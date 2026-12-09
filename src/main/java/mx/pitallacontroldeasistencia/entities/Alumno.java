@@ -13,6 +13,9 @@ public class Alumno {
     private boolean becado;
     private String created_at;
     private String password;
+    
+    public Alumno() {
+    }
 
     public Alumno(int id, Carrera carrera, String itson_id, String nombre, String fecha_nacimiento, 
             String telefono, String correo, int semestre, double adeudo, boolean becado, 

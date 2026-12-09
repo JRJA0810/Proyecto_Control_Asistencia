@@ -10,6 +10,10 @@ public class Carrera {
     }
 
     public Carrera(int id, String nombre, String campus, String telefono) {
+        this(nombre);
+    }
+
+    public Carrera(String nombre) {
         this.id = id;
         this.nombre = nombre;
         this.campus = campus;

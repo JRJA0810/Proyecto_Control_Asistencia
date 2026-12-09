@@ -9,6 +9,9 @@ public class Maestro {
     private String telefono;
     private String rfc;
     private String password;
+    
+    public Maestro() {
+    }
 
     public Maestro(int id, Carrera carrera, String itson_id, String nombre, String correo, 
             String telefono, String rfc, String password) {
