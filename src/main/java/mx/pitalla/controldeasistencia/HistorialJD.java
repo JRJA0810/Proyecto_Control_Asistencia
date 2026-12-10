@@ -1,9 +1,9 @@
 package mx.pitalla.controldeasistencia;
 
-import java.awt.Frame;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import javax.swing.JOptionPane;
+import javax.swing.table.DefaultTableModel;
 import mx.pitalla.controldeasistencia.controllers.AsistenciaController;
 import mx.pitalla.controldeasistencia.controllers.Sesion;
 import mx.pitallacontroldeasistencia.entities.Asistencia;
@@ -20,7 +20,21 @@ public class HistorialJD extends javax.swing.JDialog {
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(HistorialJD.class.getName());
 
     public HistorialJD() {
+    this(null, null);
+}
+
+    public HistorialJD(java.awt.Frame parent, Clase c) {
+    super(parent, true);
+    initComponents();
+    modelo = (DefaultTableModel) tblSolicitudes.getModel();
+    // aquí puedes llenar cmbClases y seleccionar 'c' si no es null
+}
+
+    public HistorialJD(MainJF aThis, Clase c) {
         initComponents();
+        
+        private DefaultTableModel modelo;
+            modelo = (DefaultTableModel) tblSolicitudes.getModel();
     }
 
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
