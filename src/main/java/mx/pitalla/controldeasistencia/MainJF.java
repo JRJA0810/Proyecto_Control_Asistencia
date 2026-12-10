@@ -2,9 +2,20 @@ package mx.pitalla.controldeasistencia;
 
 import javax.swing.JOptionPane;
 import static javax.swing.JOptionPane.YES_NO_OPTION;
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
+import javax.swing.Timer;
+import mx.pitalla.controldeasistencia.controllers.AsistenciaController;
+import mx.pitalla.controldeasistencia.controllers.Sesion;
+import mx.pitallacontroldeasistencia.entities.Clase;
 
 
 public class MainJF extends javax.swing.JFrame {
+    private static final DateTimeFormatter FECHA = DateTimeFormatter.ofPattern("dd/MM/yyyy");
+    private static final DateTimeFormatter HORA = DateTimeFormatter.ofPattern("HH:mm:ss");
+    
+    private final AsistenciaController asistencia = new AsistenciaController();
     
     private static final java.util.logging.Logger logger = 
             java.util.logging.Logger.getLogger(MainJF.class.getName());
@@ -87,7 +98,7 @@ public class MainJF extends javax.swing.JFrame {
         jButton3 = new javax.swing.JButton();
         jLabel4 = new javax.swing.JLabel();
         jScrollPane1 = new javax.swing.JScrollPane();
-        tblClases = new javax.swing.JTable();
+        tblAsistencia = new javax.swing.JTable();
         jLabel6 = new javax.swing.JLabel();
         jMenuBar = new javax.swing.JMenuBar();
         jMenu5 = new javax.swing.JMenu();
@@ -216,7 +227,7 @@ public class MainJF extends javax.swing.JFrame {
         jLabel4.setFont(new java.awt.Font("Arial", 1, 14)); // NOI18N
         jLabel4.setText("Menú Principal");
 
-        tblClases.setModel(new javax.swing.table.DefaultTableModel(
+        tblAsistencia.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
                 {null, null, null, null, null, null, null},
                 {null, null, null, null, null, null, null},
@@ -235,7 +246,7 @@ public class MainJF extends javax.swing.JFrame {
                 return types [columnIndex];
             }
         });
-        jScrollPane1.setViewportView(tblClases);
+        jScrollPane1.setViewportView(tblAsistencia);
 
         jLabel6.setBackground(new java.awt.Color(0, 51, 255));
         jLabel6.setFont(new java.awt.Font("Arial", 1, 14)); // NOI18N
@@ -445,6 +456,74 @@ public class MainJF extends javax.swing.JFrame {
         ventana.setLocationRelativeTo(this);
         ventana.setVisible(true);
     }//GEN-LAST:event_jMenuAlumnosActionPerformed
+
+    private void cargarTabla() {
+        modelo.setRowCount(0);
+        String hoy = LocalDate.now().format(FECHA);
+        for (Clase c : Sesion.get().getClasesDelDia()) {
+            modelo.addRow(new Object[]{c.getId(), c.getNombre(), hoy,
+                c.getHoraInicio(), c.getHoraFin(), c.getNumeroAula()});
+        }
+    }
+
+    private void recargarTabla() {
+        try {
+            Sesion.get().recargar();
+            cargarTabla();
+        } catch (RuntimeException ex) {
+            error(ex);
+        }
+    }
+
+    private Clase claseSeleccionada() {
+        int fila = tblAsistencia.getSelectedRow();
+        if (fila < 0) {
+            JOptionPane.showMessageDialog(this, "Selecciona una clase de la tabla.",
+                    "Aviso", JOptionPane.WARNING_MESSAGE);
+            return null;
+        }
+        int id = (Integer) modelo.getValueAt(tblAsistencia.convertRowIndexToModel(fila), 0);
+        for (Clase c : Sesion.get().getClasesDelDia()) {
+            if (c.getId() == id) {
+                return c;
+            }
+        }
+        return null;
+    }
+
+    private void registrar(boolean entrada) {
+        Clase c = claseSeleccionada();
+        if (c == null) {
+            return;
+        }
+        try {
+            int alumnoId = Sesion.get().getAlumno().getId();
+            AsistenciaController.Resultado r = entrada
+                    ? asistencia.registrarEntrada(c, alumnoId, LocalDateTime.now())
+                    : asistencia.registrarSalida(c, alumnoId, LocalDateTime.now());
+            JOptionPane.showMessageDialog(this, r.mensaje, entrada ? "Entrada" : "Salida",
+                    r.ok ? JOptionPane.INFORMATION_MESSAGE : JOptionPane.WARNING_MESSAGE);
+        } catch (RuntimeException ex) {
+            error(ex);
+        }
+    }
+
+    private void verHistorial(boolean conSeleccion) {
+        Clase c = null;
+        if (conSeleccion) {
+            c = claseSeleccionada();
+            if (c == null) {
+                return;
+            }
+        }
+        new HistorialJD(this, c).setVisible(true);
+        cargarTabla();
+    }
+
+    private void error(RuntimeException ex) {
+        JOptionPane.showMessageDialog(this, ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
+    }
+    
     private String idUsuario;
 
         public MainJF(String idUsuario) {
@@ -492,6 +571,6 @@ public class MainJF extends javax.swing.JFrame {
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JPopupMenu.Separator jSeparator1;
     private javax.swing.JPopupMenu.Separator jSeparator3;
-    private javax.swing.JTable tblClases;
+    private javax.swing.JTable tblAsistencia;
     // End of variables declaration//GEN-END:variables
 }

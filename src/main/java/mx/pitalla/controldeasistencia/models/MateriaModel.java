@@ -5,6 +5,7 @@ import java.sql.SQLException;
 import java.util.List;
 import mx.pitallacontroldeasistencia.entities.Materia;
 import org.apache.commons.dbutils.QueryRunner;
+import org.apache.commons.dbutils.handlers.BeanHandler;
 import org.apache.commons.dbutils.handlers.BeanListHandler;
 
 public class MateriaModel {
@@ -36,9 +37,29 @@ public class MateriaModel {
         }
     }
     
-    public void obtenerPorId(){}
+    public Materia obtenerPorId(int id){
+        String sql = "SELECT * FROM materias where id=?";
+        try (Connection con = ConexionDB.getConnection()) {
+            return runner.query(con, sql, new BeanHandler<>(Materia.class),id);
+        } catch (SQLException e) {
+            System.err.println("Error al obtener materia: " + e.getMessage());
+            return null;
+        }
+    }
     
-    public void actualizar(){}
+    public boolean actualizar(Materia materia){
+        String sql = "UPDATE materias SET nombre = ?, carrera_id = ?, clave_materia = ?, creditos = ?, "
+                + "horas_semana = ?, semestre = ? WHERE id = ?";
+        try (Connection con = ConexionDB.getConnection()) {
+            int filas = runner.update(con, sql, materia.getNombre(), materia.getCarrera().getId(),
+                    materia.getClaveMateria(), materia.getCreditos(),
+                    materia.getHoras_semana(), materia.getSemestre(), materia.getId());
+            return filas > 0;
+        } catch (SQLException e) {
+            System.err.println("Error al actualizar materia: " + e.getMessage());
+            return false;
+        }
+    }
     
     public boolean eliminar(int id){
         String sql = "DELETE FROM materias where id = ?";
@@ -50,8 +71,4 @@ public class MateriaModel {
             return false;
         }
     }
-    
-    public void buscar(){}
-    
-    
 }

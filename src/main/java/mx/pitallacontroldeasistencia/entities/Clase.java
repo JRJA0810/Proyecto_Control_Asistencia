@@ -1,5 +1,8 @@
 package mx.pitallacontroldeasistencia.entities;
 
+import java.time.DayOfWeek;
+import java.time.LocalTime;
+
 public class Clase {
     private int id;
     private Materia materia;
@@ -104,6 +107,22 @@ public class Clase {
         return "Clase{" + "id=" + id + ", materia=" + materia + ", maestro=" + maestro 
                 + ", horario=" + horario + ", numeroAula=" + numeroAula + ", diasSemana=" + diasSemana 
                 + ", costo=" + costo + ", cicloEscolar=" + cicloEscolar + ", modalidad=" + modalidad + '}';
+    }
+
+    public boolean ocurreEn(DayOfWeek dayOfWeek) {
+        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+    }
+
+    public LocalTime getHoraFin() {
+        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+    }
+
+    public LocalTime getHoraInicio() {
+        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+    }
+
+    public AbstractStringBuilder getNombre() {
+        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
     }
      
 }
