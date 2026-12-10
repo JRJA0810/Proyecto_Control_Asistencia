@@ -4,39 +4,61 @@ import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import javax.swing.JOptionPane;
 import javax.swing.table.DefaultTableModel;
+
 import mx.pitalla.controldeasistencia.controllers.AsistenciaController;
 import mx.pitalla.controldeasistencia.controllers.Sesion;
 import mx.pitallacontroldeasistencia.entities.Asistencia;
 import mx.pitallacontroldeasistencia.entities.Clase;
 
 public class HistorialJD extends javax.swing.JDialog {
-    private static final DateTimeFormatter FECHA = DateTimeFormatter.ofPattern("dd/MM/yyyy");
 
-    private final AsistenciaController controller = new AsistenciaController();
-        public boolean isCellEditable(int r, int c) {
-            return false;
-        }
-    
-    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(HistorialJD.class.getName());
+    private static final DateTimeFormatter FECHA =
+            DateTimeFormatter.ofPattern("dd/MM/yyyy");
 
+    private final AsistenciaController controller =
+            new AsistenciaController();
+
+    private DefaultTableModel modelo;
+
+    private static final java.util.logging.Logger logger =
+            java.util.logging.Logger.getLogger(HistorialJD.class.getName());
+
+    // Constructor principal
     public HistorialJD() {
-    this(null, null);
-}
-
-    public HistorialJD(java.awt.Frame parent, Clase c) {
-    super(parent, true);
-    initComponents();
-    modelo = (DefaultTableModel) tblSolicitudes.getModel();
-    // aquí puedes llenar cmbClases y seleccionar 'c' si no es null
-}
-
-    public HistorialJD(MainJF aThis, Clase c) {
-        initComponents();
-        
-        private DefaultTableModel modelo;
-            modelo = (DefaultTableModel) tblSolicitudes.getModel();
+        this(null, null);
     }
 
+    // Constructor que recibe la ventana principal y la clase
+    public HistorialJD(java.awt.Frame parent, Clase c) {
+        super(parent, true);
+
+        initComponents();
+
+        modelo = (DefaultTableModel) tblSolicitudes.getModel();
+
+        // Configurar el selector de clases
+        cmbClases.setModel(
+                new javax.swing.DefaultComboBoxModel<Clase>()
+        );
+
+        // Cargar las clases del alumno
+        for (Clase clase : Sesion.get().getMisClases()) {
+            cmbClases.addItem(clase);
+        }
+
+        // Seleccionar la clase recibida
+        if (c != null) {
+            cmbClases.setSelectedItem(c);
+        }
+
+        // Actualizar el historial cuando cambie la clase
+        cmbClases.addActionListener(evt -> cargar());
+
+        // Cargar el historial inicial
+        cargar();
+    }
+
+        
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
@@ -96,8 +118,6 @@ public class HistorialJD extends javax.swing.JDialog {
         jLabel2.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         jLabel2.setForeground(new java.awt.Color(51, 51, 255));
         jLabel2.setText("Clase:");
-
-        cmbClases.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
 
         tblSolicitudes.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
@@ -202,37 +222,74 @@ public class HistorialJD extends javax.swing.JDialog {
         pack();
     }// </editor-fold>//GEN-END:initComponents
     private void cargar() {
+
         modelo.setRowCount(0);
+
         Clase clase = (Clase) cmbClases.getSelectedItem();
+
         if (clase == null) {
             lblResumen.setText("No estás inscrito en ninguna clase.");
             return;
         }
+
         try {
-            ArrayList<Asistencia> lista = controller.historial(clase.getId(), Sesion.get().getAlumno().getId());
-            int asis = 0, faltas = 0, just = 0;
+
+            ArrayList<Asistencia> lista = controller.historial(
+                    clase.getId(),
+                    Sesion.get().getAlumno().getId()
+            );
+
+            int asis = 0;
+            int faltas = 0;
+            int just = 0;
+
             for (Asistencia a : lista) {
+
                 modelo.addRow(new Object[]{
                     a.getFecha().format(FECHA),
                     a.getHoraEntrada() == null ? "-" : a.getHoraEntrada(),
                     a.getHoraSalida() == null ? "-" : a.getHoraSalida(),
                     a.getEstatus(),
-                    a.getMotivoJustificacion() == null ? "" : a.getMotivoJustificacion()});
+                    a.getMotivoJustificacion() == null
+                    ? "" : a.getMotivoJustificacion()
+                });
+
                 switch (a.getEstatus()) {
-                    case Asistencia.ASISTENCIA: asis++; break;
-                    case Asistencia.JUSTIFICADA: just++; break;
-                    default: faltas++;
+
+                    case Asistencia.ASISTENCIA:
+                        asis++;
+                        break;
+
+                    case Asistencia.JUSTIFICADA:
+                        just++;
+                        break;
+
+                    default:
+                        faltas++;
+                        break;
                 }
             }
-            lblResumen.setText("Asistencias: " + asis + "   Faltas: " + faltas + "   Justificadas: " + just);
+
+            lblResumen.setText(
+                    "Asistencias: " + asis
+                    + "   Faltas: " + faltas
+                    + "   Justificadas: " + just
+            );
+
         } catch (RuntimeException ex) {
-            JOptionPane.showMessageDialog(this, ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
+
+            JOptionPane.showMessageDialog(
+                    this,
+                    ex.getMessage(),
+                    "Error",
+                    JOptionPane.ERROR_MESSAGE
+            );
         }
     }
     
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JComboBox<String> cmbClases;
+    private javax.swing.JComboBox<Clase> cmbClases;
     private javax.swing.JButton jButton4;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;

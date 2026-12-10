@@ -9,6 +9,7 @@ import javax.swing.Timer;
 import mx.pitalla.controldeasistencia.controllers.AsistenciaController;
 import mx.pitalla.controldeasistencia.controllers.Sesion;
 import mx.pitallacontroldeasistencia.entities.Clase;
+import javax.swing.table.DefaultTableModel;
 
 
 public class MainJF extends javax.swing.JFrame {
@@ -16,66 +17,86 @@ public class MainJF extends javax.swing.JFrame {
     private static final DateTimeFormatter HORA = DateTimeFormatter.ofPattern("HH:mm:ss");
     
     private final AsistenciaController asistencia = new AsistenciaController();
+    private DefaultTableModel modelo;
     
     private static final java.util.logging.Logger logger = 
             java.util.logging.Logger.getLogger(MainJF.class.getName());
 
-    public MainJF() {
-        LoginJD ventanalogin = new LoginJD(this, true);
-        ventanalogin.setVisible(true);
-        initComponents();
+    
+public MainJF() {
+    LoginJD ventanalogin = new LoginJD(this, true);
+    ventanalogin.setVisible(true);
 
-        jMenuCarrera.setText("Carreras");
-        jMenuClases.setText("Clases");
-        jMenuMaterias.setText("Materias");
-        jMenuMaestros.setText("Maestros");
-        jMenuAlumnos.setText("Alumnos");
+    initComponents();
 
-        jMenuAdministrarCarreras.addActionListener(evt -> {
-            CarrerasJD ventana = new CarrerasJD(this, true);
-            ventana.setLocationRelativeTo(this);
-            ventana.setVisible(true);
-        });
-        
-        jMenuAdministrarClases.addActionListener(evt -> {
-            ClasesJD ventana = new ClasesJD(this, true);
-            ventana.setLocationRelativeTo(this);
-            ventana.setVisible(true);
-        });
-        
-        jMenuAdministrarMaterias.addActionListener(evt -> {
-            MateriasJD ventana = new MateriasJD(this, true);
-            ventana.setLocationRelativeTo(this);
-            ventana.setVisible(true);
-        });
-        
-        jMenuAdministrarMaestros.addActionListener(evt -> {
-            MaestrosJD ventana = new MaestrosJD(this, true);
-            ventana.setLocationRelativeTo(this);
-            ventana.setVisible(true);
-        });
-        
-        jMenuAdministrarAlumnos.addActionListener(evt -> {
-            AlumnosJD ventana = new AlumnosJD(this, true);
-            ventana.setLocationRelativeTo(this);
-            ventana.setVisible(true);
-        });
+    // Inicializar el modelo de la tabla
+    modelo = (DefaultTableModel) tblAsistencia.getModel();
 
-        jMenuCarrera.add(jMenuAdministrarCarreras);
-        jMenuBar.add(jMenuCarrera);
-        
-        jMenuClases.add(jMenuAdministrarClases);
-        jMenuBar.add(jMenuClases);
-        
-        jMenuMaterias.add(jMenuAdministrarMaterias);
-        jMenuBar.add(jMenuMaterias);
-        
-        jMenuMaestros.add(jMenuAdministrarMaestros);
-        jMenuBar.add(jMenuMaestros);
-        
-        jMenuAlumnos.add(jMenuAdministrarAlumnos);
-        jMenuBar.add(jMenuAlumnos);
-    }
+    // Configurar los menús
+    jMenuCarrera.setText("Carreras");
+    jMenuClases.setText("Clases");
+    jMenuMaterias.setText("Materias");
+    jMenuMaestros.setText("Maestros");
+    jMenuAlumnos.setText("Alumnos");
+
+    // Administrar carreras
+    jMenuAdministrarCarreras.addActionListener(evt -> {
+        CarrerasJD ventana = new CarrerasJD(this, true);
+        ventana.setLocationRelativeTo(this);
+        ventana.setVisible(true);
+    });
+
+    // Administrar clases
+    jMenuAdministrarClases.addActionListener(evt -> {
+        ClasesJD ventana = new ClasesJD(this, true);
+        ventana.setLocationRelativeTo(this);
+        ventana.setVisible(true);
+    });
+
+    // Administrar materias
+    jMenuAdministrarMaterias.addActionListener(evt -> {
+        MateriasJD ventana = new MateriasJD(this, true);
+        ventana.setLocationRelativeTo(this);
+        ventana.setVisible(true);
+    });
+
+    // Administrar maestros
+    jMenuAdministrarMaestros.addActionListener(evt -> {
+        MaestrosJD ventana = new MaestrosJD(this, true);
+        ventana.setLocationRelativeTo(this);
+        ventana.setVisible(true);
+    });
+
+    // Administrar alumnos
+    jMenuAdministrarAlumnos.addActionListener(evt -> {
+        AlumnosJD ventana = new AlumnosJD(this, true);
+        ventana.setLocationRelativeTo(this);
+        ventana.setVisible(true);
+    });
+
+    // Agregar menús
+    jMenuCarrera.add(jMenuAdministrarCarreras);
+    jMenuBar.add(jMenuCarrera);
+
+    jMenuClases.add(jMenuAdministrarClases);
+    jMenuBar.add(jMenuClases);
+
+    jMenuMaterias.add(jMenuAdministrarMaterias);
+    jMenuBar.add(jMenuMaterias);
+
+    jMenuMaestros.add(jMenuAdministrarMaestros);
+    jMenuBar.add(jMenuMaestros);
+
+    jMenuAlumnos.add(jMenuAdministrarAlumnos);
+    jMenuBar.add(jMenuAlumnos);
+
+    // Consultar historial
+    jButton3.addActionListener(evt -> verHistorial(false));
+
+    // Cargar las clases en la tabla
+    recargarTabla();
+}
+
     @SuppressWarnings("unchecked")
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
