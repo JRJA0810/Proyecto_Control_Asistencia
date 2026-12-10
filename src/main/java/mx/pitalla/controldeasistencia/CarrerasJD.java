@@ -260,7 +260,7 @@ public class CarrerasJD extends javax.swing.JDialog {
         Carrera carrera = new Carrera(0, tfNombre.getText(), tfCampus.getText(),
         tfTelefono.getText());
         if( carrerasController.insertar(carrera) ){
-            JOptionPane.showMessageDialog(null, "Carrera "+carrera.getNombre()+ "creada exitosamente!");
+            JOptionPane.showMessageDialog(null, "Carrera "+carrera.getNombre()+ " creada exitosamente!");
             carrerasController.llenarTabla(tblCarreras);
         }else{
             JOptionPane.showMessageDialog(null, "Algo salio mal, vuelve a intentarlo!"); 
@@ -277,11 +277,28 @@ public class CarrerasJD extends javax.swing.JDialog {
     }//GEN-LAST:event_tblCarrerasMouseClicked
 
     private void btnEliminarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEliminarActionPerformed
-        if(carrerasController.eliminar(carreraSeleccionada.getId())){
-            JOptionPane.showMessageDialog(null, "Carrera Eliminada");
-            carrerasController.llenarTabla(tblCarreras);
-        }else{
-            JOptionPane.showMessageDialog(null, "Algo salio mal, vuelve a intentar...");
+        int row = tblCarreras.getSelectedRow();
+        if (row == -1 || carreraSeleccionada.getId() == 0) {
+            JOptionPane.showMessageDialog(this, "Selecciona una carrera de la tabla para eliminar.", "Aviso", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+
+        String nombreCarrera = tblCarreras.getValueAt(row, 1).toString();
+        int confirmar = JOptionPane.showConfirmDialog(
+                this,
+                "¿Estás seguro de eliminar la carrera: " + nombreCarrera + "?",
+                "Confirmar eliminación",
+                JOptionPane.YES_NO_OPTION
+        );
+
+        if (confirmar == JOptionPane.YES_OPTION) {
+            if (carrerasController.eliminar(carreraSeleccionada.getId())) {
+                JOptionPane.showMessageDialog(this, "Carrera eliminada correctamente.");
+                carrerasController.llenarTabla(tblCarreras);
+                reiniciar();
+            } else {
+                JOptionPane.showMessageDialog(this, "No se pudo eliminar la carrera (puede tener alumnos o clases asignadas).", "Error", JOptionPane.ERROR_MESSAGE);
+            }
         }
     }//GEN-LAST:event_btnEliminarActionPerformed
 
@@ -313,11 +330,13 @@ public class CarrerasJD extends javax.swing.JDialog {
     }//GEN-LAST:event_btnEditarActionPerformed
 
     private void tblCarrerasMouseReleased(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_tblCarrerasMouseReleased
-        int row = tblCarreras.getSelectedRow();
-        int id =  (Integer) tblCarreras.getValueAt(row,0);
-        System.out.println("row: "+row);  
-        System.out.println( tblCarreras.getValueAt(row,0));
-        System.out.println("ID: "+id); 
+    int row = tblCarreras.getSelectedRow();
+        if (row != -1) {
+            int id = Integer.parseInt(tblCarreras.getValueAt(row, 0).toString());
+            carreraSeleccionada.setId(id);
+            System.out.println("row: " + row);
+            System.out.println("ID seleccionado: " + carreraSeleccionada.getId());
+        }
     }//GEN-LAST:event_tblCarrerasMouseReleased
 
 

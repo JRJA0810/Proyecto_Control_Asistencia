@@ -90,8 +90,6 @@ public MainJF() {
     jMenuAlumnos.add(jMenuAdministrarAlumnos);
     jMenuBar.add(jMenuAlumnos);
 
-    // Consultar historial
-    jButton3.addActionListener(evt -> verHistorial(false));
 
     // Cargar las clases en la tabla
     recargarTabla();
@@ -115,8 +113,8 @@ public MainJF() {
         jLabel7 = new javax.swing.JLabel();
         jPanel4 = new javax.swing.JPanel();
         btnEnviarCorreo = new javax.swing.JButton();
-        jButton2 = new javax.swing.JButton();
-        jButton3 = new javax.swing.JButton();
+        btnJustificarFalta = new javax.swing.JButton();
+        btnConsultarHistorial = new javax.swing.JButton();
         jLabel4 = new javax.swing.JLabel();
         jScrollPane1 = new javax.swing.JScrollPane();
         tblAsistencia = new javax.swing.JTable();
@@ -235,16 +233,17 @@ public MainJF() {
         btnEnviarCorreo.setText("Enviar Correo");
         btnEnviarCorreo.addActionListener(this::btnEnviarCorreoActionPerformed);
 
-        jButton2.setBackground(new java.awt.Color(255, 204, 0));
-        jButton2.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
-        jButton2.setForeground(new java.awt.Color(255, 255, 255));
-        jButton2.setText("Justificar Falta");
+        btnJustificarFalta.setBackground(new java.awt.Color(255, 204, 0));
+        btnJustificarFalta.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
+        btnJustificarFalta.setForeground(new java.awt.Color(255, 255, 255));
+        btnJustificarFalta.setText("Justificar Falta");
+        btnJustificarFalta.addActionListener(this::btnJustificarFaltaActionPerformed);
 
-        jButton3.setBackground(new java.awt.Color(0, 204, 255));
-        jButton3.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
-        jButton3.setForeground(new java.awt.Color(255, 255, 255));
-        jButton3.setText("Consultar Historial");
-        jButton3.addActionListener(this::jButton3ActionPerformed);
+        btnConsultarHistorial.setBackground(new java.awt.Color(0, 204, 255));
+        btnConsultarHistorial.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
+        btnConsultarHistorial.setForeground(new java.awt.Color(255, 255, 255));
+        btnConsultarHistorial.setText("Consultar Historial");
+        btnConsultarHistorial.addActionListener(this::btnConsultarHistorialActionPerformed);
 
         jLabel4.setFont(new java.awt.Font("Arial", 1, 14)); // NOI18N
         jLabel4.setText("Menú Principal");
@@ -292,9 +291,9 @@ public MainJF() {
                                 .addGap(294, 294, 294)
                                 .addComponent(btnEnviarCorreo)
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                                .addComponent(jButton2)
+                                .addComponent(btnJustificarFalta)
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                                .addComponent(jButton3))
+                                .addComponent(btnConsultarHistorial))
                             .addGroup(jPanel4Layout.createSequentialGroup()
                                 .addGap(365, 365, 365)
                                 .addComponent(jLabel6)))
@@ -308,8 +307,8 @@ public MainJF() {
                 .addGroup(jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel4)
                     .addComponent(btnEnviarCorreo)
-                    .addComponent(jButton2)
-                    .addComponent(jButton3))
+                    .addComponent(btnJustificarFalta)
+                    .addComponent(btnConsultarHistorial))
                 .addGap(18, 18, 18)
                 .addComponent(jLabel6)
                 .addGap(18, 18, 18)
@@ -479,9 +478,15 @@ public MainJF() {
         ventana.setVisible(true);
     }//GEN-LAST:event_jMenuAlumnosActionPerformed
 
-    private void jButton3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton3ActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_jButton3ActionPerformed
+    private void btnConsultarHistorialActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnConsultarHistorialActionPerformed
+    verHistorial(false);
+    }//GEN-LAST:event_btnConsultarHistorialActionPerformed
+
+    private void btnJustificarFaltaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnJustificarFaltaActionPerformed
+    JustificarFaltaJD dialog = new JustificarFaltaJD(this, true);
+    dialog.setLocationRelativeTo(this);
+    dialog.setVisible(true);
+    }//GEN-LAST:event_btnJustificarFaltaActionPerformed
 
     private void cargarTabla() {
         modelo.setRowCount(0);
@@ -564,9 +569,9 @@ public MainJF() {
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JMenuItem MenuCerrarSesion;
     private javax.swing.JMenuItem MenuSalir;
+    private javax.swing.JButton btnConsultarHistorial;
     private javax.swing.JButton btnEnviarCorreo;
-    private javax.swing.JButton jButton2;
-    private javax.swing.JButton jButton3;
+    private javax.swing.JButton btnJustificarFalta;
     private javax.swing.JButton jButton4;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;

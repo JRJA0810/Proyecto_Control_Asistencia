@@ -102,12 +102,7 @@ public class Clase {
         this.cicloEscolar = cicloEscolar;
     }
 
-    @Override
-    public String toString() {
-        return "Clase{" + "id=" + id + ", materia=" + materia + ", maestro=" + maestro 
-                + ", horario=" + horario + ", numeroAula=" + numeroAula + ", diasSemana=" + diasSemana 
-                + ", costo=" + costo + ", cicloEscolar=" + cicloEscolar + ", modalidad=" + modalidad + '}';
-    }
+   
 
     public boolean ocurreEn(DayOfWeek dayOfWeek) {
         throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
@@ -121,8 +116,16 @@ public class Clase {
         throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
     }
 
-    public AbstractStringBuilder getNombre() {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+    public String getNombre() {
+        if (materia != null && materia.getNombre() != null && !materia.getNombre().isBlank()) {
+            return materia.getNombre();
+        }
+        return "Clase #" + id;
+    }
+
+    @Override
+    public String toString() {
+        return id + " - " + getNombre();
     }
      
 }

@@ -81,9 +81,7 @@ public class Materia {
 
     @Override
     public String toString() {
-        return "Materia{" + "id=" + id + ", nombre=" + nombre + ", carrera=" + carrera 
-                + ", claveMateria=" + claveMateria + ", creditos=" + creditos 
-                + ", horas_semana=" + horas_semana + ", semestre=" + semestre + '}';
+        return nombre != null ? nombre : "";
     }
      
 }

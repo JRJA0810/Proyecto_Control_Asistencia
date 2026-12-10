@@ -4,6 +4,8 @@ import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import javax.swing.JOptionPane;
 import javax.swing.table.DefaultTableModel;
+import java.util.List;
+import mx.pitalla.controldeasistencia.controllers.ClaseController;
 
 import mx.pitalla.controldeasistencia.controllers.AsistenciaController;
 import mx.pitalla.controldeasistencia.controllers.Sesion;
@@ -41,10 +43,15 @@ public class HistorialJD extends javax.swing.JDialog {
                 new javax.swing.DefaultComboBoxModel<Clase>()
         );
 
-        // Cargar las clases del alumno
-        for (Clase clase : Sesion.get().getMisClases()) {
-            cmbClases.addItem(clase);
-        }
+        // Cargar las clases del alumno (con respaldo si se entra sin sesión de alumno)
+     List<Clase> misClases = Sesion.get().getMisClases();
+     if (misClases == null || misClases.isEmpty()) {
+         misClases = new ClaseController().listar();
+     }
+     if (misClases != null) {
+         for (Clase clase : misClases) {
+             cmbClases.addItem(clase);
+         }
 
         // Seleccionar la clase recibida
         if (c != null) {
@@ -56,6 +63,7 @@ public class HistorialJD extends javax.swing.JDialog {
 
         // Cargar el historial inicial
         cargar();
+     }
     }
 
         
@@ -234,10 +242,14 @@ public class HistorialJD extends javax.swing.JDialog {
 
         try {
 
-            ArrayList<Asistencia> lista = controller.historial(
-                    clase.getId(),
-                    Sesion.get().getAlumno().getId()
-            );
+            int alumnoId = (Sesion.get().getAlumno() != null)
+                 ? Sesion.get().getAlumno().getId()
+                 : 1;
+
+         ArrayList<Asistencia> lista = controller.historial(
+                 clase.getId(),
+                 alumnoId
+         );
 
             int asis = 0;
             int faltas = 0;

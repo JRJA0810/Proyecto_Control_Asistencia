@@ -10,6 +10,10 @@ import mx.pitalla.controldeasistencia.controllers.Sesion;
 import mx.pitalla.controldeasistencia.models.AsistenciaModel.ResultadoJustificar;
 import mx.pitallacontroldeasistencia.entities.Clase;
 import mx.pitallacontroldeasistencia.entities.Justificacion;
+import java.util.List;
+import javax.swing.DefaultComboBoxModel;
+import javax.swing.table.DefaultTableModel;
+import mx.pitalla.controldeasistencia.controllers.ClaseController;
 
 public class JustificarFaltaJD extends javax.swing.JDialog {
     private static final DateTimeFormatter FECHA = DateTimeFormatter.ofPattern("dd/MM/yyyy");
@@ -17,6 +21,8 @@ public class JustificarFaltaJD extends javax.swing.JDialog {
 
     private final AsistenciaController controller = new AsistenciaController();
     private final Queue<Justificacion> cola = Sesion.get().getColaJustificaciones();
+    private final ClaseController claseController = new ClaseController();
+    private DefaultTableModel modeloCola;
     
         public boolean isCellEditable(int r, int c) {
             return false;
@@ -28,6 +34,23 @@ public class JustificarFaltaJD extends javax.swing.JDialog {
     public JustificarFaltaJD(java.awt.Frame parent, boolean modal) {
         super(parent, modal);
         initComponents();
+        
+        modeloCola = (DefaultTableModel) tblSolicitudes.getModel();
+        cargarClases();
+        refrescarCola();
+    }
+
+    private void cargarClases() {
+        DefaultComboBoxModel<Clase> modeloCombo = new DefaultComboBoxModel<>();
+        List<Clase> lista = claseController.listar();
+        if (lista != null) {
+            for (Clase c : lista) {
+                modeloCombo.addElement(c);
+            }
+        }
+        cmbClases.setModel(modeloCombo);
+        
+        
     }
 
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
@@ -116,8 +139,6 @@ public class JustificarFaltaJD extends javax.swing.JDialog {
         jLabel8.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         jLabel8.setForeground(new java.awt.Color(51, 51, 255));
         jLabel8.setText("Motivo:");
-
-        cmbClases.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
 
         tblSolicitudes.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
@@ -246,7 +267,11 @@ public class JustificarFaltaJD extends javax.swing.JDialog {
     }//GEN-LAST:event_tfFechaActionPerformed
 
     private void jButton5ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton5ActionPerformed
-        // TODO add your handling code here:
+    int antes = cola.size();
+        encolar();
+        if (cola.size() > antes) {
+            procesarCola();
+        }
     }//GEN-LAST:event_jButton5ActionPerformed
 
     private void encolar() {
@@ -271,11 +296,11 @@ public class JustificarFaltaJD extends javax.swing.JDialog {
                 aviso("Escribe el motivo de la inasistencia.");
                 return;
             }
-            cola.offer(new Justificacion(clase, Sesion.get().getAlumno().getId(), fecha, motivo));
-            taMotivo.setText("");
-            refrescarCola();
-            JOptionPane.showMessageDialog(this, "Solicitud agregada a la cola. Pendientes: " + cola.size()
-                    + "\nPulsa \"Procesar cola\" para registrarlas.");
+            int alumnoId = (Sesion.get().getAlumno() != null) 
+                    ? Sesion.get().getAlumno().getId() 
+                    : 1; // ID de alumno de respaldo para pruebas cuando se entra como maestro/admin
+
+            cola.offer(new Justificacion(clase, alumnoId, fecha, motivo));
         }
 
         private void procesarCola() {
@@ -342,7 +367,7 @@ public class JustificarFaltaJD extends javax.swing.JDialog {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JComboBox<String> cmbClases;
+    private javax.swing.JComboBox<Clase> cmbClases;
     private javax.swing.JButton jButton4;
     private javax.swing.JButton jButton5;
     private javax.swing.JLabel jLabel1;
